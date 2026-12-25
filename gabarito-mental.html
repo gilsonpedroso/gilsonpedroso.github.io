@@ -378,6 +378,123 @@
     .subject-head .mode-toggle{ margin-left:0; width:100%; }
     .subject-head .mode-toggle button{ flex:1; text-align:center; }
   }
+
+  /* ---------- Gamificação: HUD ---------- */
+  .hud{ display:flex; align-items:center; gap:10px; background:rgba(243,236,220,0.08); border:1px solid rgba(232,192,99,0.45);
+    color:var(--paper); border-radius:999px; padding:4px 12px 4px 4px; font-size:12px; transition:background .15s ease, transform .15s ease; }
+  .hud:hover{ background:rgba(243,236,220,0.15); transform:translateY(-1px); }
+  .hud-lvl{ width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none;
+    background:conic-gradient(#E8C063, #C1622B, #E8C063); color:var(--ink); font-family:'Fraunces',serif; font-weight:680; font-size:14px;
+    box-shadow:0 0 0 2px rgba(20,27,46,0.6) inset; animation:pulseGlow 2.6s ease-in-out infinite; }
+  .hud-mid{ display:flex; flex-direction:column; gap:4px; min-width:92px; text-align:left; }
+  .hud-title{ font-weight:600; font-size:11.5px; color:#F0E3C0; white-space:nowrap; }
+  .hud-bar{ height:5px; border-radius:99px; background:rgba(243,236,220,0.18); overflow:hidden; }
+  .hud-fill{ display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#E8C063,#C1622B,#E8C063); background-size:200% 100%; animation:shimmer 2.4s linear infinite, grow .8s cubic-bezier(.2,.8,.3,1); }
+  .hud-ring{ position:relative; width:34px; height:34px; flex:none; }
+  .hud-ring svg{ display:block; }
+  .hud-ring span{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono',monospace; font-size:9px; color:#F0E3C0; }
+  .hud-streak{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; opacity:0.5; }
+  .hud-streak.on{ opacity:1; display:inline-block; animation:flame 1.6s ease-in-out infinite; }
+  @keyframes pulseGlow{ 0%,100%{ box-shadow:0 0 0 2px rgba(20,27,46,0.6) inset, 0 0 0 0 rgba(232,192,99,0.0);} 50%{ box-shadow:0 0 0 2px rgba(20,27,46,0.6) inset, 0 0 12px 2px rgba(232,192,99,0.45);} }
+  @keyframes shimmer{ from{ background-position:200% 0; } to{ background-position:0 0; } }
+  @keyframes flame{ 0%,100%{ transform:scale(1) rotate(0); } 50%{ transform:scale(1.12) rotate(-4deg); } }
+  @keyframes grow{ from{ width:0; } }
+  .bar-fill, .mastery-fill, .xp-fill{ animation:grow .9s cubic-bezier(.2,.8,.3,1); }
+
+  /* ---------- XP flutuante, toasts e confete ---------- */
+  .xp-float{ position:fixed; z-index:60; pointer-events:none; font-family:'IBM Plex Mono',monospace; font-weight:600; font-size:14px;
+    color:#fff; background:linear-gradient(135deg,#B98B2A,#C1622B); padding:5px 11px; border-radius:999px; box-shadow:0 8px 18px -8px rgba(20,27,46,0.6);
+    animation:floatUp 1.4s cubic-bezier(.2,.8,.3,1) forwards; white-space:nowrap; }
+  @keyframes floatUp{ 0%{ opacity:0; transform:translateY(8px) scale(.8);} 15%{ opacity:1; transform:translateY(0) scale(1.08);} 100%{ opacity:0; transform:translateY(-70px) scale(1);} }
+  #toastWrap{ position:fixed; top:84px; right:18px; z-index:70; display:flex; flex-direction:column; gap:10px; max-width:min(340px, calc(100vw - 36px)); }
+  .toast{ display:flex; gap:12px; align-items:center; background:var(--ink); color:var(--paper); border:1px solid var(--brass); border-radius:14px;
+    padding:12px 16px; box-shadow:0 18px 34px -16px rgba(20,27,46,0.7); cursor:pointer; animation:toastIn .45s cubic-bezier(.2,1.3,.4,1); font-size:13.5px; }
+  .toast.out{ opacity:0; transform:translateX(30px); transition:all .35s ease; }
+  .toast-icon{ font-size:26px; line-height:1; animation:pop .6s cubic-bezier(.2,1.6,.4,1); }
+  .toast-sub{ font-size:12px; color:#D8CCAA; margin-top:2px; }
+  .toast.level{ border-color:#E8C063; background:linear-gradient(135deg,#141B2E,#3A2A12); }
+  .toast.badge{ border-color:#E8C063; }
+  @keyframes toastIn{ from{ opacity:0; transform:translateX(40px) scale(.9);} to{ opacity:1; transform:none;} }
+  @keyframes pop{ 0%{ transform:scale(0) rotate(-30deg);} 100%{ transform:scale(1) rotate(0);} }
+  .confetti{ position:fixed; inset:0; z-index:65; pointer-events:none; }
+
+  /* ---------- Tela de conquistas ---------- */
+  .game-hero{ display:flex; gap:24px; align-items:center; background:var(--ink); color:var(--paper); border-radius:20px; padding:26px 28px;
+    border-bottom:4px solid var(--brass); position:relative; overflow:hidden; }
+  .game-hero::after{ content:''; position:absolute; right:-60px; top:-60px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle, rgba(232,192,99,0.22), transparent 70%); animation:breathe 4s ease-in-out infinite; }
+  @keyframes breathe{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.15);} }
+  .game-hero h2{ margin:0 0 12px; font-size:clamp(24px,3.4vw,34px); font-weight:560; }
+  .game-hero .eyebrow{ color:#E8C063; }
+  .game-hero .eyebrow::before, .game-hero .eyebrow::after{ background:#E8C063; }
+  .game-hero-info{ flex:1; min-width:0; position:relative; z-index:1; }
+  .medal{ width:104px; height:104px; border-radius:50%; flex:none; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:conic-gradient(#E8C063,#C1622B,#B98B2A,#E8C063); color:var(--ink); position:relative; z-index:1;
+    box-shadow:inset 0 0 0 6px rgba(20,27,46,0.25), 0 0 30px -4px rgba(232,192,99,0.6); animation:spinIn .9s cubic-bezier(.2,1.2,.4,1); }
+  .medal-n{ font-family:'Fraunces',serif; font-weight:680; font-size:40px; line-height:1; }
+  .medal-l{ font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.12em; }
+  @keyframes spinIn{ from{ transform:rotate(-200deg) scale(.4); opacity:0;} to{ transform:none; opacity:1;} }
+  .xp-track{ height:12px; border-radius:99px; background:rgba(127,127,127,0.22); overflow:hidden; }
+  .xp-track.small{ height:7px; background:rgba(20,27,46,0.1); }
+  .xp-fill{ height:100%; border-radius:99px; background:linear-gradient(90deg,#E8C063,#C1622B,#E8C063); background-size:200% 100%; animation:shimmer 2.4s linear infinite, grow 1s cubic-bezier(.2,.8,.3,1); }
+  .xp-fill.done{ background:linear-gradient(90deg,#3E7C59,#7FD19B,#3E7C59); background-size:200% 100%; }
+  .xp-caption{ font-size:12px; color:#D8CCAA; margin-top:8px; }
+  .game-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+  .game-card{ margin-top:20px; }
+  .meta-big{ font-size:14px; color:var(--ink-soft); margin-bottom:10px; }
+  .meta-big b{ font-family:'Fraunces',serif; font-size:34px; color:var(--ink); }
+  .meta-opts{ display:flex; gap:6px; flex-wrap:wrap; margin:14px 0; align-items:center; }
+  .meta-opts .foco-chip{ padding:5px 12px; font-size:12px; }
+  .week{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+  .week-day{ display:flex; flex-direction:column; align-items:center; gap:2px; padding:8px 0; border-radius:10px; background:rgba(20,27,46,0.05); }
+  .week-day.on{ background:rgba(193,98,43,0.14); }
+  .week-day.meta{ background:rgba(62,124,89,0.18); }
+  .wd-icon{ font-size:18px; line-height:1.2; }
+  .week-day.on .wd-icon{ animation:flame 1.8s ease-in-out infinite; }
+  .wd-name{ font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--ink-soft); text-transform:uppercase; }
+  .missao{ display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--paper-line); }
+  .missao:last-of-type{ border-bottom:none; }
+  .missao-icon{ font-size:22px; width:30px; text-align:center; }
+  .missao.ok .missao-icon{ animation:pop .6s cubic-bezier(.2,1.6,.4,1); }
+  .missao-body{ flex:1; min-width:0; }
+  .missao-top{ display:flex; justify-content:space-between; gap:10px; font-size:13.5px; margin-bottom:6px; }
+  .missao.ok .missao-top span:first-child{ text-decoration:line-through; color:var(--ink-soft); }
+  .missao-xp{ font-size:12px; color:var(--brass); font-weight:600; }
+  .badge-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:14px; }
+  .badge{ background:var(--paper-2); border:1px dashed rgba(20,27,46,0.2); border-radius:14px; padding:16px 12px; text-align:center; transition:transform .2s ease; }
+  .badge .badge-icon{ font-size:30px; filter:grayscale(1); opacity:0.45; }
+  .badge.got{ border:1px solid var(--brass); background:linear-gradient(160deg,#F6E7BF,var(--paper-2)); box-shadow:0 10px 22px -16px rgba(185,139,42,0.9); }
+  .badge.got .badge-icon{ filter:none; opacity:1; animation:pop .7s cubic-bezier(.2,1.6,.4,1); }
+  .badge.got:hover{ transform:translateY(-4px) rotate(-1.5deg); }
+  .badge-name{ font-weight:600; font-size:13.5px; margin-top:6px; }
+  .badge-desc{ font-size:11.5px; color:var(--ink-soft); margin-top:4px; line-height:1.4; }
+  .xp-rules{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:8px 20px; font-size:13.5px; }
+  .xp-rules b{ font-family:'IBM Plex Mono',monospace; color:var(--brass); }
+
+  /* ---------- Mais vida nas telas existentes ---------- */
+  .seal-card:hover .seal{ animation:wiggle .5s ease; }
+  @keyframes wiggle{ 0%,100%{ transform:rotate(0);} 30%{ transform:rotate(-10deg) scale(1.08);} 60%{ transform:rotate(6deg) scale(1.05);} }
+  .teoria-card{ animation:riseIn .45s ease backwards; }
+  @keyframes riseIn{ from{ opacity:0; transform:translateY(12px);} }
+  .teoria-card:nth-child(2){animation-delay:.05s} .teoria-card:nth-child(3){animation-delay:.1s} .teoria-card:nth-child(4){animation-delay:.15s}
+  .teoria-card:nth-child(5){animation-delay:.2s} .teoria-card:nth-child(n+6){animation-delay:.25s}
+  .teoria-card{ transition:transform .2s ease, box-shadow .2s ease; }
+  .teoria-card:hover{ transform:translateX(4px); box-shadow:0 12px 24px -18px rgba(20,27,46,0.6); }
+  .cad-sec, .stats-card, .badge{ animation:riseIn .45s ease backwards; }
+  .stats-card:nth-child(2){animation-delay:.06s} .stats-card:nth-child(3){animation-delay:.12s} .stats-card:nth-child(4){animation-delay:.18s}
+  .fbtn{ transition: background .15s ease, transform .12s ease, box-shadow .15s ease; }
+  .fbtn:hover{ transform:translateY(-1px); box-shadow:0 8px 16px -10px rgba(20,27,46,0.5); }
+  .fbtn.know:hover{ box-shadow:0 8px 18px -8px rgba(62,124,89,0.7); }
+  .fbtn.review:hover{ box-shadow:0 8px 18px -8px rgba(155,58,52,0.7); }
+  .flash-card{ animation:dealIn .45s cubic-bezier(.2,1.2,.4,1) backwards; }
+  @keyframes dealIn{ from{ transform:translateY(24px) rotate(-3deg) scale(.95); opacity:0;} }
+  .foco-chip{ transition:transform .12s ease, background .15s ease; }
+  .foco-chip:hover{ transform:translateY(-1px); }
+  .hero h1 em{ background:linear-gradient(90deg,var(--accent),#B98B2A,var(--accent)); background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shimmer 5s linear infinite; }
+  @media (max-width:760px){
+    .hud-mid{ display:none; }
+    .game-hero{ flex-direction:column; text-align:center; }
+    #toastWrap{ top:auto; bottom:18px; right:18px; left:18px; max-width:none; }
+  }
   @media (prefers-reduced-motion: reduce){
     *{ animation:none !important; transition:none !important; }
   }
@@ -1590,6 +1707,7 @@ function render(){
   if(state.view==='stats'){ renderStats(); return; }
   if(state.view==='import'){ renderImport(); return; }
   if(state.view==='backup'){ renderBackup(); return; }
+  if(state.view==='game'){ renderGame(); return; }
   const sub = findSubject(state.subjectId);
   if(state.view==='submap'){ renderSubmap(sub, state.topicIdx); return; }
   window.onresize = null;
@@ -2365,7 +2483,7 @@ function renderBackup(){
       <div class="seal" style="background:#141B2E">💾</div>
       <div>
         <h2>Backup do seu progresso</h2>
-        <div class="count">Flashcards, desempenho em questões, caderno de erros e anotações</div>
+        <div class="count">Flashcards, desempenho em questões, caderno de erros, anotações, XP e conquistas</div>
       </div>
     </div>
     <div class="aviso">Tudo fica salvo <b>neste navegador</b>. Se você limpar os dados do navegador, trocar de aparelho ou usar outro navegador, o progresso não vai junto. Exporte um backup de vez em quando e restaure no outro aparelho.</div>
@@ -2379,6 +2497,331 @@ function renderBackup(){
       <label class="fbtn" style="cursor:pointer;">⬆️ Restaurar backup<input type="file" accept="application/json,.json" style="display:none" onchange="importBackup(this)"></label>
     </div>`;
 }
+
+/* ================================================================
+   GAMIFICAÇÃO — XP, níveis, metas diárias, missões e conquistas
+   Salvo em localStorage ('gabaritoMentalGame_v1'), junto do backup.
+   ================================================================ */
+const GAME_KEY = 'gabaritoMentalGame_v1';
+const XP_RULES = {
+  cardSei:10, cardRevisar:3, comboBonus:2, comboMax:5,
+  questao:2, acerto:3, erroRegistrado:5, erroRevisado:8, missao:30, meta:25,
+};
+const LEVEL_TITLES = [
+  [1,'Candidato'],[3,'Concurseiro'],[5,'Estudante Fiscal'],[8,'Fiscal em Formação'],
+  [12,'Auditor Júnior'],[16,'Auditor Fiscal'],[22,'Auditor Sênior'],[30,'Lenda do Fisco'],
+];
+const MISSOES = [
+  {id:'cards',    icon:'🃏', label:'Responder 20 flashcards',        alvo:20, campo:'cards'},
+  {id:'questoes', icon:'✍️', label:'Resolver 30 questões',           alvo:30, campo:'questoes'},
+  {id:'erros',    icon:'🔍', label:'Registrar ou revisar 3 erros',   alvo:3,  campo:'erros'},
+];
+const BADGES = [
+  {id:'primeira-carta', icon:'🃏', nome:'Primeira carta',      dica:'Responda seu primeiro flashcard.',               ok:s=>s.cards>=1},
+  {id:'cem-cartas',     icon:'📚', nome:'Centena de cartas',   dica:'Responda 100 flashcards.',                       ok:s=>s.cards>=100},
+  {id:'mil-cartas',     icon:'🧠', nome:'Memória de elefante', dica:'Responda 1.000 flashcards.',                     ok:s=>s.cards>=1000},
+  {id:'streak3',        icon:'🔥', nome:'Em chamas',           dica:'Estude 3 dias seguidos.',                        ok:s=>s.streak>=3},
+  {id:'streak7',        icon:'⚡', nome:'Semana perfeita',     dica:'Estude 7 dias seguidos.',                        ok:s=>s.streak>=7},
+  {id:'streak30',       icon:'🌋', nome:'Mês imparável',       dica:'Estude 30 dias seguidos.',                       ok:s=>s.streak>=30},
+  {id:'q100',           icon:'✍️', nome:'100 questões',        dica:'Registre 100 questões resolvidas.',              ok:s=>s.questoes>=100},
+  {id:'q500',           icon:'🎯', nome:'500 questões',        dica:'Registre 500 questões resolvidas.',              ok:s=>s.questoes>=500},
+  {id:'q1000',          icon:'🏹', nome:'Mil questões',        dica:'Registre 1.000 questões resolvidas.',            ok:s=>s.questoes>=1000},
+  {id:'sniper',         icon:'🎖️', nome:'Atirador de elite',   dica:'Acerte 90% ou mais numa sessão de 20+ questões.', ok:s=>s.sniper},
+  {id:'primeiro-erro',  icon:'📝', nome:'Errar é aprender',    dica:'Registre sua primeira questão errada.',          ok:s=>s.erros>=1},
+  {id:'caca-erros',     icon:'🔎', nome:'Caçador de erros',    dica:'Revise 10 questões do caderno de erros.',        ok:s=>s.revisoes>=10},
+  {id:'ecletico',       icon:'🧭', nome:'Eclético',            dica:'Registre questões em 5 disciplinas diferentes.', ok:s=>s.disciplinasQ>=5},
+  {id:'dominio',        icon:'👑', nome:'Disciplina dominada', dica:'Leve todos os cartões de uma disciplina à caixa 5.', ok:s=>s.dominada},
+  {id:'meta7',          icon:'🏁', nome:'Constância',          dica:'Bata a meta diária de XP 7 vezes.',              ok:s=>s.metas>=7},
+  {id:'nivel5',         icon:'⭐', nome:'Nível 5',             dica:'Alcance o nível 5.',                             ok:s=>s.level>=5},
+  {id:'nivel10',        icon:'🌟', nome:'Nível 10',            dica:'Alcance o nível 10.',                            ok:s=>s.level>=10},
+  {id:'nivel20',        icon:'💫', nome:'Nível 20',            dica:'Alcance o nível 20.',                            ok:s=>s.level>=20},
+];
+
+/* XP acumulado para chegar ao nível L: 50·L·(L−1) → nível 2 = 100, 3 = 300, 5 = 1.000, 10 = 4.500 */
+function xpToReach(L){ return 50*L*(L-1); }
+function levelInfo(xp){
+  let L = 1; while(xpToReach(L+1) <= xp) L++;
+  const base = xpToReach(L), next = xpToReach(L+1);
+  let title = LEVEL_TITLES[0][1]; LEVEL_TITLES.forEach(([n,t])=>{ if(L>=n) title=t; });
+  return {level:L, title, into:xp-base, need:next-base, pct:Math.round(((xp-base)/(next-base))*100)};
+}
+
+let game = null;
+let gameFresh = false;
+try{ game = JSON.parse(localStorage.getItem(GAME_KEY) || 'null'); }catch(e){ game = null; }
+if(!game || typeof game.xp!=='number'){ game = {xp:0, meta:150, days:{}, badges:{}, seeded:false}; gameFresh = true; }
+game.days = game.days || {}; game.badges = game.badges || {}; game.meta = game.meta || 150;
+let combo = 0;
+
+function saveGame(){ try{ localStorage.setItem(GAME_KEY, JSON.stringify(game)); }catch(e){} }
+function today(){ const t = todayStr(); if(!game.days[t]) game.days[t] = {xp:0, cards:0, questoes:0, erros:0, missoes:{}, meta:false}; return game.days[t]; }
+
+function gameStats(){
+  const s = {cards:0, questoes:0, acertos:0, erros:0, revisoes:0, sniper:false, disciplinasQ:0, dominada:false};
+  Object.values(progress).forEach(p=>{ s.cards += (p.reps||0); });
+  Object.keys(caderno).forEach(id=>{
+    const c = caderno[id]; let f = 0;
+    (c.sessoes||[]).forEach(x=>{ f += x.feitas; s.questoes += x.feitas; s.acertos += x.acertos; if(x.feitas>=20 && x.acertos/x.feitas>=0.9) s.sniper = true; });
+    if(f>0) s.disciplinasQ++;
+    (c.erros||[]).forEach(e=>{ s.erros++; s.revisoes += (e.revisoes||0); });
+  });
+  SUBJECTS.forEach(sub=>{ const st = subjectStats(sub); if(st.total>0 && st.mastered===st.total) s.dominada = true; });
+  s.streak = computeStreak();
+  s.metas = Object.values(game.days).filter(d=>d.meta).length;
+  s.level = levelInfo(game.xp).level;
+  return s;
+}
+
+/* Na primeira vez, converte o que já foi estudado em XP (sem festa) */
+function seedGame(){
+  if(game.seeded) return;
+  const s = gameStats();
+  game.xp = Math.max(game.xp, s.cards*6 + s.questoes*XP_RULES.questao + s.acertos*XP_RULES.acerto + s.erros*XP_RULES.erroRegistrado + s.revisoes*XP_RULES.erroRevisado);
+  s.level = levelInfo(game.xp).level;
+  BADGES.forEach(b=>{ if(b.ok(s) && !game.badges[b.id]) game.badges[b.id] = todayStr(); });
+  game.seeded = true; saveGame();
+}
+
+let lastPointer = {x: innerWidth/2, y: innerHeight/2};
+document.addEventListener('pointerdown', e=>{ lastPointer = {x:e.clientX, y:e.clientY}; }, true);
+
+function addXP(n, label){
+  if(!n) return;
+  const before = levelInfo(game.xp).level;
+  game.xp += n;
+  const d = today(); d.xp += n;
+  floatText(`+${n} XP${label ? ' · '+label : ''}`);
+  const after = levelInfo(game.xp);
+  if(after.level > before){
+    setTimeout(()=>{ toast('🎉', `Subiu para o nível ${after.level}!`, after.title, 'level'); confetti(160); }, 350);
+  }
+  if(!d.meta && d.xp >= game.meta){
+    d.meta = true; game.xp += XP_RULES.meta; d.xp += XP_RULES.meta;
+    setTimeout(()=>{ toast('🏁', 'Meta do dia batida!', `+${XP_RULES.meta} XP de bônus`, 'meta'); confetti(120); }, 700);
+  }
+}
+function bumpDaily(campo, n){
+  const d = today(); d[campo] = (d[campo]||0) + n;
+  MISSOES.forEach(m=>{
+    if(m.campo===campo && !d.missoes[m.id] && d[campo] >= m.alvo){
+      d.missoes[m.id] = true;
+      setTimeout(()=>{ toast(m.icon, 'Missão cumprida!', `${m.label} · +${XP_RULES.missao} XP`, 'missao'); addXP(XP_RULES.missao); checkBadges(); saveGame(); updateHud(); }, 500);
+    }
+  });
+}
+function checkBadges(){
+  const s = gameStats(); let delay = 900;
+  BADGES.forEach(b=>{
+    if(!game.badges[b.id] && b.ok(s)){
+      game.badges[b.id] = todayStr();
+      setTimeout(()=>{ toast(b.icon, 'Conquista desbloqueada!', b.nome, 'badge'); confetti(90); }, delay);
+      delay += 900;
+    }
+  });
+}
+function afterGameEvent(){ checkBadges(); saveGame(); updateHud(); }
+
+/* ---------- Ganchos nas ações de estudo ---------- */
+const _answerFlash = answerFlash;
+answerFlash = function(id, knew){
+  _answerFlash(id, knew);
+  if(knew){
+    combo++;
+    const bonus = Math.min(combo-1, XP_RULES.comboMax)*XP_RULES.comboBonus;
+    addXP(XP_RULES.cardSei + bonus, combo>=3 ? `combo x${combo} 🔥` : '');
+  } else {
+    combo = 0;
+    addXP(XP_RULES.cardRevisar, 'esforço');
+  }
+  bumpDaily('cards', 1);
+  const fs = flashState[id];
+  if(fs && fs.done && fs.queue.length>=5){
+    setTimeout(()=>{ toast('🃏', 'Sessão de flashcards concluída!', `Sei: ${fs.know} · A revisar: ${fs.review}`, 'meta'); confetti(80); }, 300);
+  }
+  afterGameEvent();
+};
+const _salvarSessao = salvarSessao;
+salvarSessao = function(id){
+  const before = getCad(id).sessoes.length;
+  _salvarSessao(id);
+  const c = getCad(id);
+  if(c.sessoes.length > before){
+    const s = c.sessoes[0];
+    addXP(s.feitas*XP_RULES.questao + s.acertos*XP_RULES.acerto, `${s.acertos}/${s.feitas}`);
+    bumpDaily('questoes', s.feitas);
+    if(s.feitas>=10 && s.acertos/s.feitas>=0.8) setTimeout(()=>confetti(70), 200);
+    afterGameEvent();
+  }
+};
+const _salvarErro = salvarErro;
+salvarErro = function(id){
+  const before = getCad(id).erros.length;
+  _salvarErro(id);
+  if(getCad(id).erros.length > before){ addXP(XP_RULES.erroRegistrado, 'erro anotado'); bumpDaily('erros', 1); afterGameEvent(); }
+};
+const _toggleRevisada = toggleRevisada;
+toggleRevisada = function(id, eid){
+  const e0 = getCad(id).erros.find(x=>x.id===eid);
+  const vaiRevisar = e0 && !e0.revisada;
+  _toggleRevisada(id, eid);
+  if(vaiRevisar){ addXP(XP_RULES.erroRevisado, 'revisado'); bumpDaily('erros', 1); afterGameEvent(); }
+};
+
+/* ---------- HUD na barra superior ---------- */
+function hudHtml(){
+  const li = levelInfo(game.xp);
+  const d = game.days[todayStr()] || {xp:0};
+  const metaPct = Math.min(100, Math.round((d.xp/game.meta)*100));
+  const streak = computeStreak();
+  const r = 15, circ = 2*Math.PI*r;
+  return `<button class="hud" onclick="openGame()" title="Nível, metas e conquistas">
+    <span class="hud-lvl">${li.level}</span>
+    <span class="hud-mid">
+      <span class="hud-title">${li.title}</span>
+      <span class="hud-bar"><span class="hud-fill" style="width:${li.pct}%"></span></span>
+    </span>
+    <span class="hud-ring" title="Meta do dia: ${d.xp}/${game.meta} XP">
+      <svg viewBox="0 0 36 36" width="34" height="34"><circle cx="18" cy="18" r="${r}" fill="none" stroke="rgba(243,236,220,0.18)" stroke-width="4"/>
+      <circle cx="18" cy="18" r="${r}" fill="none" stroke="${metaPct>=100?'#7FD19B':'#E8C063'}" stroke-width="4" stroke-linecap="round"
+        stroke-dasharray="${(circ*metaPct/100).toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 18 18)"/></svg>
+      <span>${metaPct>=100?'✓':metaPct+'%'}</span>
+    </span>
+    <span class="hud-streak ${streak>0?'on':''}">🔥${streak}</span>
+  </button>`;
+}
+function updateHud(){
+  const old = document.querySelector('.hud');
+  if(old){ const t = document.createElement('div'); t.innerHTML = hudHtml(); old.replaceWith(t.firstElementChild); }
+}
+
+/* ---------- Tela de conquistas ---------- */
+function openGame(){ state.view='game'; render(); window.scrollTo(0,0); }
+function setMeta(v){ game.meta = v; const d = today(); if(!d.meta && d.xp>=v){ d.meta = true; } saveGame(); render(); }
+function renderGame(){
+  const li = levelInfo(game.xp);
+  const d = today();
+  const s = gameStats();
+  const unlocked = BADGES.filter(b=>game.badges[b.id]).length;
+  const days = Array.from({length:7}).map((_,i)=>{ const dt = new Date(Date.now()-(6-i)*86400000); const k = todayStr(dt); return {k, dia:dt.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.',''), xp:(game.days[k]||{}).xp||0, estudou:studyDays.has(k)||((game.days[k]||{}).xp>0), meta:(game.days[k]||{}).meta}; });
+  const metaPct = Math.min(100, Math.round((d.xp/game.meta)*100));
+  app.innerHTML = `
+    <div class="game-hero">
+      <div class="medal"><span class="medal-n">${li.level}</span><span class="medal-l">nível</span></div>
+      <div class="game-hero-info">
+        <div class="eyebrow" style="margin-bottom:6px">Seu perfil de estudo</div>
+        <h2>${li.title}</h2>
+        <div class="xp-track"><div class="xp-fill" style="width:${li.pct}%"></div></div>
+        <div class="xp-caption mono">${li.into} / ${li.need} XP para o nível ${li.level+1} · total ${game.xp} XP</div>
+      </div>
+    </div>
+
+    <div class="game-grid">
+      <section class="cad-sec game-card">
+        <h3>🎯 Meta de hoje</h3>
+        <div class="meta-big"><b class="countup">${d.xp}</b> / ${game.meta} XP</div>
+        <div class="xp-track small"><div class="xp-fill ${metaPct>=100?'done':''}" style="width:${metaPct}%"></div></div>
+        <div class="meta-opts">${[100,150,250,400].map(v=>`<button class="foco-chip ${game.meta===v?'active':''}" onclick="setMeta(${v})">${v} XP</button>`).join('')}</div>
+        <div class="week">${days.map(x=>`<div class="week-day ${x.estudou?'on':''} ${x.meta?'meta':''}" title="${fmtDate(x.k)}: ${x.xp} XP"><span class="wd-icon">${x.meta?'🏁':x.estudou?'🔥':'·'}</span><span class="wd-name">${x.dia}</span></div>`).join('')}</div>
+        <p class="cad-help" style="margin:10px 0 0">Sequência atual: <b>${s.streak}</b> ${s.streak===1?'dia':'dias'} · metas batidas: <b>${s.metas}</b></p>
+      </section>
+
+      <section class="cad-sec game-card">
+        <h3>📜 Missões do dia</h3>
+        ${MISSOES.map(m=>{ const v = Math.min(d[m.campo]||0, m.alvo); const ok = d.missoes[m.id]; return `
+          <div class="missao ${ok?'ok':''}">
+            <span class="missao-icon">${ok?'✅':m.icon}</span>
+            <div class="missao-body">
+              <div class="missao-top"><span>${m.label}</span><span class="mono">${v}/${m.alvo}</span></div>
+              <div class="xp-track small"><div class="xp-fill ${ok?'done':''}" style="width:${Math.round(v/m.alvo*100)}%"></div></div>
+            </div>
+            <span class="missao-xp mono">+${XP_RULES.missao}</span>
+          </div>`; }).join('')}
+        <p class="cad-help" style="margin:10px 0 0">As missões renovam todo dia à meia-noite.</p>
+      </section>
+    </div>
+
+    <h3 style="margin:30px 0 14px;font-size:20px;">🏆 Conquistas <span class="cad-help">${unlocked}/${BADGES.length} desbloqueadas</span></h3>
+    <div class="badge-grid">
+      ${BADGES.map(b=>{ const got = game.badges[b.id]; return `
+        <div class="badge ${got?'got':''}">
+          <div class="badge-icon">${got?b.icon:'🔒'}</div>
+          <div class="badge-name">${b.nome}</div>
+          <div class="badge-desc">${got ? 'Desbloqueada em '+fmtDate(got) : b.dica}</div>
+        </div>`; }).join('')}
+    </div>
+
+    <section class="cad-sec">
+      <h3>⚡ Como ganhar XP</h3>
+      <div class="xp-rules">
+        <div><b>+${XP_RULES.cardSei}</b> flashcard "Sei" <span class="cad-help">(+${XP_RULES.comboBonus} por acerto seguido, até +${XP_RULES.comboBonus*XP_RULES.comboMax})</span></div>
+        <div><b>+${XP_RULES.cardRevisar}</b> flashcard "A revisar"</div>
+        <div><b>+${XP_RULES.questao}</b> por questão registrada · <b>+${XP_RULES.acerto}</b> por acerto</div>
+        <div><b>+${XP_RULES.erroRegistrado}</b> questão errada anotada · <b>+${XP_RULES.erroRevisado}</b> erro revisado</div>
+        <div><b>+${XP_RULES.missao}</b> por missão cumprida · <b>+${XP_RULES.meta}</b> ao bater a meta</div>
+      </div>
+    </section>`;
+}
+
+/* ---------- Efeitos: XP flutuante, toasts e confete ---------- */
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function floatText(txt){
+  const el = document.createElement('div');
+  el.className = 'xp-float'; el.textContent = txt;
+  el.style.left = Math.min(innerWidth-160, Math.max(10, lastPointer.x-40)) + 'px';
+  el.style.top = (lastPointer.y-20) + 'px';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(), 1400);
+}
+function toast(icon, title, sub, kind){
+  let wrap = document.getElementById('toastWrap');
+  if(!wrap){ wrap = document.createElement('div'); wrap.id = 'toastWrap'; document.body.appendChild(wrap); }
+  const el = document.createElement('div');
+  el.className = 'toast ' + (kind||'');
+  el.innerHTML = `<span class="toast-icon">${icon}</span><div><b>${escapeHtml(title)}</b><div class="toast-sub">${escapeHtml(sub||'')}</div></div>`;
+  el.onclick = ()=>el.remove();
+  wrap.appendChild(el);
+  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>el.remove(), 400); }, 3800);
+}
+function confetti(n){
+  if(reduceMotion) return;
+  const cv = document.createElement('canvas');
+  cv.className = 'confetti'; cv.width = innerWidth; cv.height = innerHeight;
+  document.body.appendChild(cv);
+  const ctx = cv.getContext('2d');
+  const colors = ['#C1622B','#B98B2A','#3E7C59','#2B4C7E','#9B3A34','#E8C063','#7A4E9C'];
+  const ps = Array.from({length:n}).map(()=>({
+    x: innerWidth/2 + (Math.random()-0.5)*innerWidth*0.4, y: innerHeight*0.35,
+    vx:(Math.random()-0.5)*14, vy:-Math.random()*13-4, r:Math.random()*Math.PI, vr:(Math.random()-0.5)*0.3,
+    w:6+Math.random()*6, h:8+Math.random()*8, c:colors[Math.floor(Math.random()*colors.length)],
+  }));
+  const t0 = performance.now();
+  (function frame(t){
+    const el = t - t0; ctx.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(p=>{ p.vy += 0.35; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+      ctx.save(); ctx.globalAlpha = Math.max(0, 1-el/1900); ctx.translate(p.x,p.y); ctx.rotate(p.r);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore(); });
+    if(el < 1900) requestAnimationFrame(frame); else cv.remove();
+  })(t0);
+}
+function animateCounters(){
+  if(reduceMotion) return;
+  document.querySelectorAll('.stats-big, .stat b, .countup').forEach(el=>{
+    const m = el.textContent.trim().match(/^(\d+)(%?)$/);
+    if(!m) return;
+    const end = +m[1], suf = m[2]; if(end===0) return;
+    const t0 = performance.now(), dur = 700;
+    (function step(t){ const k = Math.min(1,(t-t0)/dur); el.textContent = Math.round(end*(1-Math.pow(1-k,3))) + suf; if(k<1) requestAnimationFrame(step); })(t0);
+  });
+}
+
+/* ---------- Renderização com HUD ---------- */
+const _render = render;
+render = function(){
+  _render();
+  navRight.insertAdjacentHTML('afterbegin', hudHtml());
+  animateCounters();
+};
+seedGame();
 
 function boot(){
   try{
